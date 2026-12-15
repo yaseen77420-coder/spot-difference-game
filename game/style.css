@@ -1,0 +1,73 @@
+/* Second Look: Twin Postcards — page frame only; the game draws itself
+   on canvas. The stage keeps the 1280x800 postcard-table proportions at
+   any window size, centred on a deep-violet backdrop with a soft pool
+   of light, and never scrolls. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(1100px 640px at 50% 38%, #2b2148 0%, rgba(43, 33, 72, 0) 72%),
+    radial-gradient(720px 420px at 82% 88%, rgba(31, 138, 140, 0.16) 0%, rgba(31, 138, 140, 0) 70%),
+    #141021;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  color: #f4eefc;
+}
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1.6));
+  aspect-ratio: 1280 / 800;
+  /* A framed print on the wall: hairline gilt edge, deep soft shadow.
+     At exactly 1280x800 the frame sits on the viewport edge, so the
+     screenshot stays a clean full-bleed render of the game. */
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 4px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 233, 189, 0.14);
+  border-radius: 6px;
+}
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  outline: none;
+}
+#game:focus-visible {
+  box-shadow: 0 0 0 3px #ffb454, 0 0 0 6px rgba(255, 180, 84, 0.35);
+}
+/* Screen-reader-only heading and instructions. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.noscript {
+  position: absolute;
+  inset: auto 24px 24px 24px;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(18, 12, 34, 0.92);
+  border: 1px solid rgba(255, 233, 189, 0.45);
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The canvas eases its own animations; the page frame stays still. */
+  #stage { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); }
+}
